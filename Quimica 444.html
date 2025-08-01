@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solución Detallada | Examen de Química</title>
+    
+    <!-- MathJax v3 para renderizar fórmulas LaTeX -->
+    <script>
+    MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      svg: {
+        fontCache: 'global'
+      }
+    };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+
+    <!-- Estilos CSS para una apariencia profesional -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Fira+Sans:wght@300;400;600&family=Source+Code+Pro:wght@400;500&display=swap');
+
+        :root {
+            --primary-color: #005A9C; /* Azul corporativo */
+            --secondary-color: #3E8EDE; /* Azul claro */
+            --accent-color: #FFC425; /* Amarillo/Dorado */
+            --background-color: #F8F9FA;
+            --text-color: #343A40;
+            --card-bg: #FFFFFF;
+            --shadow-color: rgba(0, 90, 156, 0.1);
+            --border-color: #DEE2E6;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Fira Sans', sans-serif;
+            background-color: var(--background-color);
+            color: var(--text-color);
+            line-height: 1.7;
+            font-size: 17px;
+        }
+
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        header {
+            text-align: center;
+            padding: 2rem 1rem;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 2.5rem;
+        }
+
+        header h1 {
+            color: var(--primary-color);
+            font-size: 2.8rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        
+        main {
+            display: grid;
+            gap: 2.5rem;
+        }
+
+        .problem-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 2rem;
+            box-shadow: 0 5px 20px var(--shadow-color);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            overflow: hidden;
+        }
+
+        .problem-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 10px 30px rgba(0, 90, 156, 0.15);
+        }
+
+        .problem-card h2 {
+            color: var(--primary-color);
+            border-bottom: 3px solid var(--accent-color);
+            padding-bottom: 0.75rem;
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+            display: inline-block;
+        }
+        
+        .question {
+            font-style: italic;
+            background-color: #e9f3fe;
+            padding: 1.25rem;
+            border-radius: 6px;
+            margin-bottom: 1.5rem;
+            border-left: 5px solid var(--secondary-color);
+        }
+
+        .solution h3 {
+            color: var(--secondary-color);
+            font-size: 1.4rem;
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+        }
+        
+        .solution h4 {
+            color: var(--primary-color);
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-top: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .final-answer {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            background-color: #fffbeb;
+            border: 1px solid var(--accent-color);
+            border-left: 5px solid var(--accent-color);
+            border-radius: 8px;
+            font-size: 1.15rem;
+            font-weight: 600;
+        }
+        
+        .final-answer strong {
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+        
+        .justification {
+             margin-top: 1rem;
+             padding: 1rem;
+             background: #fafafa;
+             border: 1px solid #eee;
+             border-radius: 8px;
+             font-size: 0.95rem;
+        }
+
+        canvas {
+            display: block;
+            margin: 1.5rem auto;
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+        
+        mjx-container {
+            margin: 1.2rem 0;
+            overflow-x: auto;
+            padding: 0.5rem;
+            text-align: center;
+        }
+        
+        code {
+            font-family: 'Source Code Pro', monospace;
+            background: #e9ecef;
+            padding: 0.2em 0.4em;
+            border-radius: 3px;
+            font-size: 0.9em;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1.5rem;
+        }
+        th, td {
+            border: 1px solid var(--border-color);
+            padding: 12px;
+            text-align: left;
+        }
+        th {
+            background-color: #f2f2f2;
+            color: var(--primary-color);
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            margin-top: 2rem;
+            font-size: 0.9rem;
+            color: #6c757d;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>Solución de Examen de Química</h1>
+            <p>Análisis de Propiedades Coligativas, Fuerzas Intermoleculares, Gases y Diagramas de Fase</p>
+        </header>
+
+        <main>
+            <!-- Problema 1 -->
+            <section id="p1" class="problem-card">
+                <h2>Problema 1: Propiedades Coligativas</h2>
+                <div class="question">
+                  <p>El disulfuro de carbono ($CS_2$) hierve a 46.30 °C y tiene una densidad de 1.261 g/mL.</p>
+                  <p>a) Cuando se disuelven 0.250 mol de un soluto no electrolítico en 400.0 mL de $CS_2$, la disolución hierve a 47.46 °C. ¿Cuál es la constante ebulloscópica para el $CS_2$? (1,5p)</p>
+                  <p>b) Cuando se disuelven 5.39 g de un soluto no electrolítico en 50.0 mL de $CS_2$, la disolución hierve a 47.08 °C. ¿Cuál es el peso molecular del soluto desconocido? (1,5p)</p>
+                </div>
+                <div class="solution">
+                    <h3>a) Cálculo de la Constante Ebulloscópica ($K_b$)</h3>
+                    <h4>Datos y Fórmulas</h4>
+                    <p>La elevación del punto de ebullición se calcula con: $\Delta T_b = K_b \cdot m$</p>
+                    <ul>
+                      <li>Elevación de la temperatura ($\Delta T_b$): $47.46 ^\circ C - 46.30 ^\circ C = 1.16 ^\circ C$</li>
+                      <li>Moles de soluto ($n_{soluto}$): $0.250 \text{ mol}$</li>
+                      <li>Volumen de disolvente ($V_{CS_2}$): $400.0 \text{ mL}$</li>
+                      <li>Densidad del disolvente ($\rho_{CS_2}$): $1.261 \text{ g/mL}$</li>
+                    </ul>
+                    <h4>Desarrollo</h4>
+                    <p>1. Calcular la masa del disolvente (CS₂) en kg:</p>
+                    $$ \text{masa}_{CS_2} = V_{CS_2} \times \rho_{CS_2} = 400.0 \text{ mL} \times 1.261 \text{ g/mL} = 504.4 \text{ g} = 0.5044 \text{ kg} $$
+                    <p>2. Calcular la molalidad (m) de la disolución:</p>
+                    $$ m = \frac{\text{moles de soluto}}{\text{kg de disolvente}} = \frac{0.250 \text{ mol}}{0.5044 \text{ kg}} \approx 0.4956 \text{ m} $$
+                    <p>3. Despejar y calcular $K_b$:</p>
+                    $$ K_b = \frac{\Delta T_b}{m} = \frac{1.16 ^\circ C}{0.4956 \text{ m}} \approx 2.34 \frac{^\circ C}{m} $$
+                    <div class="final-answer">
+                        <strong>a) Respuesta:</strong> La constante ebulloscópica del $CS_2$ es <strong>$2.34 \text{ °C/m}$</strong>.
+                    </div>
+
+                    <h3>b) Cálculo del Peso Molecular (PM)</h3>
+                    <h4>Datos y Fórmulas</h4>
+                    <ul>
+                      <li>Elevación de la temperatura ($\Delta T_b$): $47.08 ^\circ C - 46.30 ^\circ C = 0.78 ^\circ C$</li>
+                      <li>Masa de soluto: $5.39 \text{ g}$</li>
+                      <li>Volumen de disolvente ($V_{CS_2}$): $50.0 \text{ mL}$</li>
+                      <li>$K_b$ del $CS_2$: $2.34 \text{ °C/m}$ (calculada en el inciso a)</li>
+                    </ul>
+                    <h4>Desarrollo</h4>
+                    <p>1. Calcular la masa del disolvente (CS₂) en kg:</p>
+                    $$ \text{masa}_{CS_2} = 50.0 \text{ mL} \times 1.261 \text{ g/mL} = 63.05 \text{ g} = 0.06305 \text{ kg} $$
+                    <p>2. Calcular la molalidad (m) de la nueva disolución:</p>
+                    $$ m = \frac{\Delta T_b}{K_b} = \frac{0.78 ^\circ C}{2.34 \text{ °C/m}} \approx 0.3333 \text{ m} $$
+                    <p>3. Calcular los moles del soluto desconocido:</p>
+                    $$ \text{moles de soluto} = m \times \text{kg de disolvente} = 0.3333 \frac{\text{mol}}{\text{kg}} \times 0.06305 \text{ kg} \approx 0.0210 \text{ mol} $$
+                    <p>4. Calcular el Peso Molecular (PM):</p>
+                    $$ \text{PM} = \frac{\text{masa de soluto}}{\text{moles de soluto}} = \frac{5.39 \text{ g}}{0.0210 \text{ mol}} \approx 256.67 \text{ g/mol} $$
+                    <div class="final-answer">
+                        <strong>b) Respuesta:</strong> El peso molecular del soluto desconocido es <strong>$256.67 \text{ g/mol}$</strong>.
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Problema 2 -->
+            <section id="p2" class="problem-card">
+                <h2>Problema 2: Fuerzas Intermoleculares y Punto de Ebullición</h2>
+                <div class="question">
+                    <p>Se presentan las siguientes estructuras moleculares: a) $H_3C-CH_2-OH$ (etanol), b) $H_3C-Cl$ (clorometano), c) $CH_4$ (metano), d) $H_2O$ (agua).</p>
+                    <p>a) Identifique el tipo de fuerzas intermoleculares existentes en cada especie en estado líquido. (2p)</p>
+                    <p>b) Ordene las moléculas de menor a mayor punto de ebullición justificando su respuesta en función de las fuerzas intermoleculares presentes. (2p)</p>
+                </div>
+                <div class="solution">
+                    <h3>a) Tipos de Fuerzas Intermoleculares</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Molécula</th>
+                                <th>Fuerzas Intermoleculares Presentes</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><b>a) Etanol ($C_2H_5OH$)</b></td>
+                                <td>Fuerzas de dispersión de London, interacciones dipolo-dipolo y <b>puentes de hidrógeno</b>.</td>
+                            </tr>
+                            <tr>
+                                <td><b>b) Clorometano ($CH_3Cl$)</b></td>
+                                <td>Fuerzas de dispersión de London e interacciones <b>dipolo-dipolo</b> (molécula polar).</td>
+                            </tr>
+                            <tr>
+                                <td><b>c) Metano ($CH_4$)</b></td>
+                                <td>Solo <b>fuerzas de dispersión de London</b> (molécula no polar).</td>
+                            </tr>
+                            <tr>
+                                <td><b>d) Agua ($H_2O$)</b></td>
+                                <td>Fuerzas de dispersión de London, interacciones dipolo-dipolo y una red extensa de <b>puentes de hidrógeno</b>.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h3>b) Orden de Puntos de Ebullición</h3>
+                    <div class="final-answer">
+                        <strong>Orden (de menor a mayor punto de ebullición):</strong> 
+                        <br>
+                        $CH_4 < CH_3Cl < C_2H_5OH < H_2O$
+                        <br>
+                        $(-161.5^\circ C < -24.2^\circ C < 78.4^\circ C < 100^\circ C)$
+                    </div>
+                    <div class="justification">
+                        <h4>Justificación:</h4>
+                        <ol>
+                            <li><b>Metano ($CH_4$):</b> Es una molécula no polar y pequeña. Las únicas fuerzas que mantienen unidas a sus moléculas son las de dispersión de London, que son muy débiles. Requiere muy poca energía para pasar a estado gaseoso, por lo que tiene el punto de ebullición más bajo.</li>
+                            <li><b>Clorometano ($CH_3Cl$):</b> Es una molécula polar, por lo que además de las fuerzas de London, presenta interacciones dipolo-dipolo, que son más fuertes. Esto resulta en un punto de ebullición mayor que el del metano.</li>
+                            <li><b>Etanol ($C_2H_5OH$):</b> Posee un grupo -OH, lo que le permite formar puentes de hidrógeno, una de las fuerzas intermoleculares más intensas. Estas fuerzas son significativamente más fuertes que las interacciones dipolo-dipolo, elevando considerablemente su punto de ebullición.</li>
+                            <li><b>Agua ($H_2O$):</b> Aunque es más pequeña que el etanol, cada molécula de agua puede formar hasta cuatro puentes de hidrógeno con sus vecinas, creando una red tridimensional muy cohesiva. El etanol, por su parte, está más limitado. Esta red de enlaces de hidrógeno tan extensa le confiere al agua un punto de ebullición excepcionalmente alto, el mayor de los cuatro.</li>
+                        </ol>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Problema 3 -->
+            <section id="p3" class="problem-card">
+                <h2>Problema 3: Mezcla y Reacción de Gases</h2>
+                <div class="question">
+                    <p>A temperatura constante ($T=25^\circ C$), se dispone de dos recipientes conectados mediante una llave. Uno de 1.0 L contiene 0.1 moles de $O_2$. El otro, de 2.0 L, contiene 0.1 moles de $SO_2$ y 0.1 moles de $Ar$. Se abre la llave y se permite que los gases se mezclen. Luego, se irradia luz para producir trióxido de azufre ($SO_3$).</p>
+                    <p>a) Calcule la presión total y las presiones parciales después de que los gases se mezclan y antes de producirse la reacción. (3p)</p>
+                    <p>b) Calcule la presión total y las presiones parciales de los gases presentes una vez terminada la reacción. (3p)</p>
+                </div>
+                <div class="solution">
+                    <h3>Datos Generales</h3>
+                    <ul>
+                        <li>Volumen total ($V_{total}$): $1.0 \text{ L} + 2.0 \text{ L} = 3.0 \text{ L}$</li>
+                        <li>Temperatura ($T$): $25^\circ C = 298.15 \text{ K}$</li>
+                        <li>Constante de los gases ($R$): $0.08206 \frac{L \cdot atm}{mol \cdot K}$</li>
+                        <li>Moles iniciales: $n_{O_2}=0.1$ mol, $n_{SO_2}=0.1$ mol, $n_{Ar}=0.1$ mol.</li>
+                    </ul>
+                    
+                    <h3>a) Presiones Antes de la Reacción</h3>
+                    <p>Usamos la Ley de los Gases Ideales para cada gas en el volumen total: $P_i = \frac{n_i R T}{V_{total}}$</p>
+                    $$ P_{O_2} = \frac{(0.1 \text{ mol})(0.08206 \frac{L \cdot atm}{mol \cdot K})(298.15 \text{ K})}{3.0 \text{ L}} \approx 0.816 \text{ atm} $$
+                    $$ P_{SO_2} = \frac{(0.1 \text{ mol})(0.08206 \frac{L \cdot atm}{mol \cdot K})(298.15 \text{ K})}{3.0 \text{ L}} \approx 0.816 \text{ atm} $$
+                    $$ P_{Ar} = \frac{(0.1 \text{ mol})(0.08206 \frac{L \cdot atm}{mol \cdot K})(298.15 \text{ K})}{3.0 \text{ L}} \approx 0.816 \text{ atm} $$
+                    <p>La presión total es la suma de las presiones parciales (Ley de Dalton):</p>
+                    $$ P_{total} = P_{O_2} + P_{SO_2} + P_{Ar} = 0.816 + 0.816 + 0.816 = 2.448 \text{ atm} $$
+                    <div class="final-answer">
+                        <strong>a) Respuesta:</strong>
+                        <br>• Presiones parciales: $P_{O_2} \approx 0.816$ atm, $P_{SO_2} \approx 0.816$ atm, $P_{Ar} \approx 0.816$ atm.
+                        <br>• Presión total: $\approx 2.448$ atm.
+                    </div>
+                    
+                    <h3>b) Presiones Después de la Reacción</h3>
+                    <h4>1. Estequiometría de la reacción</h4>
+                    <p>La reacción es: $2 SO_{2(g)} + O_{2(g)} \longrightarrow 2 SO_{3(g)}$</p>
+                    <p>Determinamos el reactivo limitante: la relación estequiométrica es 2 moles de $SO_2$ por 1 mol de $O_2$.</p>
+                    <p>Moles de $O_2$ necesarios para reaccionar con 0.1 mol de $SO_2$: $0.1 \text{ mol } SO_2 \times \frac{1 \text{ mol } O_2}{2 \text{ mol } SO_2} = 0.05 \text{ mol } O_2$.</p>
+                    <p>Como tenemos 0.1 mol de $O_2$ (más de lo necesario), el <b>$SO_2$ es el reactivo limitante</b>.</p>
+                    
+                    <h4>2. Moles finales</h4>
+                    <ul>
+                        <li>$n_{SO_2, final} = 0$ (se consume por completo).</li>
+                        <li>$n_{O_2, final} = n_{inicial} - n_{consumido} = 0.1 - 0.05 = 0.05$ mol.</li>
+                        <li>$n_{SO_3, final} = 0.1 \text{ mol } SO_2 \times \frac{2 \text{ mol } SO_3}{2 \text{ mol } SO_2} = 0.1$ mol.</li>
+                        <li>$n_{Ar, final} = 0.1$ mol (no reacciona).</li>
+                    </ul>
+                    <p>Moles totales finales: $n_{total, final} = 0.05 + 0.1 + 0.1 = 0.25$ mol.</p>
+                    
+                    <h4>3. Presiones parciales y totales finales</h4>
+                     $$ P_{O_2, final} = \frac{(0.05 \text{ mol}) R T}{3.0 \text{ L}} \approx 0.408 \text{ atm} $$
+                     $$ P_{SO_3, final} = \frac{(0.1 \text{ mol}) R T}{3.0 \text{ L}} \approx 0.816 \text{ atm} $$
+                     $$ P_{Ar, final} = \frac{(0.1 \text{ mol}) R T}{3.0 \text{ L}} \approx 0.816 \text{ atm} $$
+                     <p>La presión total final será:</p>
+                     $$ P_{total, final} = P_{O_2} + P_{SO_3} + P_{Ar} = 0.408 + 0.816 + 0.816 = 2.04 \text{ atm} $$
+                     <div class="final-answer">
+                        <strong>b) Respuesta:</strong>
+                        <br>• Presiones parciales finales: $P_{O_2} \approx 0.408$ atm, $P_{SO_3} \approx 0.816$ atm, $P_{Ar} \approx 0.816$ atm, $P_{SO_2} = 0$ atm.
+                        <br>• Presión total final: $\approx 2.04$ atm.
+                    </div>
+                </div>
+            </section>
+            
+             <!-- Problema 4 -->
+            <section id="p4" class="problem-card">
+                <h2>Problema 4: Diagrama de Fases del $SO_2$</h2>
+                <div class="question">
+                    Observe el siguiente diagrama de fases del $SO_2$ y responda:
+                    <p>a) Determine el intervalo de temperaturas entre las cuales puede ocurrir la ebullición del $SO_2$.</p>
+                    <p>b) Determine el intervalo de temperaturas entre las cuales puede ocurrir la fusión del $SO_2$.</p>
+                    <p>c) Determine el intervalo de temperaturas entre las cuales puede ocurrir la sublimación del $SO_2$.</p>
+                    <p>d) ¿Qué fases están presentes a una presión de 78 atm y una temperatura de 157°C?</p>
+                    <p>e) ¿Es posible tener $SO_2$ líquido a la presión de 1 atm y a una temperatura de -9°C?</p>
+                    <p>f) Si se tiene $SO_2$ a una P= 0.001 atm y una temperatura de -5°C, describa dos procesos para obtener $SO_2$ en estado sólido.</p>
+                </div>
+                <canvas id="phase-diagram-canvas" width="600" height="450"></canvas>
+                <div class="solution">
+                   <div class="final-answer">
+                        <strong>Respuestas directas del diagrama:</strong>
+                        <p><b>a) Ebullición (líquido ↔ vapor):</b> Ocurre en la curva entre el punto triple (-72.7°C) y el punto crítico (157°C). Intervalo de T: <strong>[-72.7°C, 157°C]</strong>.</p>
+                        <p><b>b) Fusión (sólido ↔ líquido):</b> Ocurre en la curva que empieza en el punto triple (-72.7°C) y se extiende hacia temperaturas mayores a medida que aumenta la presión. Intervalo de T: <strong>[ -72.7°C, ∞ )</strong>.</p>
+                        <p><b>c) Sublimación (sólido ↔ vapor):</b> Ocurre en la curva por debajo del punto triple. Intervalo de T: <strong>( -∞, -72.7°C ]</strong>.</p>
+                        <p><b>d) Fases a 78 atm y 157°C:</b> Este es el <strong>punto crítico</strong>. En este punto, las fases líquida y gaseosa son indistinguibles, existiendo como un <strong>fluido supercrítico</strong>.</p>
+                        <p><b>e) $SO_2$ líquido a 1 atm y -9°C:</b> <strong>No, no es posible</strong>. A 1 atm, el punto de ebullición del $SO_2$ es -10°C. A una temperatura de -9°C (superior a la de ebullición), el $SO_2$ se encontrará en estado <strong>gaseoso (vapor)</strong>.</p>
+                        <p><b>f) Proceso para solidificar $SO_2$ desde 0.001 atm y -5°C:</b> El estado inicial es <strong>vapor</strong> (por debajo de la presión del punto triple).<br>
+                        <u>Proceso 1 (Enfriamiento Isobárico):</u> Mantener la presión constante en 0.001 atm y disminuir la temperatura hasta cruzar la curva de sublimación (a una T < -72.7°C). El vapor se convertirá directamente en sólido (deposición).<br>
+                        <u>Proceso 2 (Compresión Isotérmica y Enfriamiento):</u> Mantener la temperatura en -5°C y aumentar la presión. Se pasará de vapor a líquido (al cruzar P ≈ 2-3 atm) y luego a sólido (al cruzar P > 78 atm). Este proceso es más complejo. El más directo es el primero.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+             <!-- Problema Extra -->
+            <section id="p5" class="problem-card">
+                <h2>Problema Extra: Estequiometría de Gases</h2>
+                <div class="question">
+                    <p>Al realizarse una reacción a temperatura constante y en un volumen fijo de 4,5 L, la presión disminuyó desde 3 atm hasta 1 atm. Determine cuál de las siguientes ecuaciones representa la reacción ocurrida, y explique su respuesta.</p>
+                    <p>a) $A_2B_{2(g)} + C_{2(s)} \rightarrow A_2CB_{2(g)}$</p>
+                    <p>b) $2 A_{2(g)} + BC_{2(g)} \rightarrow A_2C_{2(g)} + A_2B_{(g)}$</p>
+                    <p>c) $4 AB_{(g)} + 2 CD_{(g)} \rightarrow A_2(CB_2)_{2(g)} + 2 AD_{(g)}$</p>
+                    <p>d) $3 ABC_{(g)} \rightarrow AC_{3(g)} + A_2B_{3(s)}$</p>
+                    <p>e) $2 A_{2(g)} + 2 B_{2(g)} \rightarrow 2 A_2B_{2(g)}$</p>
+                </div>
+                <div class="solution">
+                    <h3>Análisis del Problema</h3>
+                    <p>Según la Ley de los Gases Ideales, $PV = nRT$. Si el volumen ($V$) y la temperatura ($T$) se mantienen constantes, la presión ($P$) es directamente proporcional al número de moles de gas ($n$).</p>
+                    $$ P \propto n $$
+                    <p>Esto significa que la relación entre la presión final y la inicial es igual a la relación entre los moles de gas finales e iniciales:</p>
+                    $$ \frac{P_{final}}{P_{inicial}} = \frac{n_{final}}{n_{inicial}} $$
+                    <p>En este problema, la presión disminuyó de 3 atm a 1 atm, por lo que la relación es:</p>
+                    $$ \frac{1 \text{ atm}}{3 \text{ atm}} = \frac{1}{3} $$
+                    <p>Debemos encontrar la reacción donde el número total de moles de gas de los productos sea <b>un tercio</b> del número total de moles de gas de los reactivos.</p>
+                    
+                    <h3>Evaluación de las Reacciones</h3>
+                    <p>Calculamos la relación $n_{final} / n_{inicial}$ para los componentes gaseosos de cada ecuación. (Nota: los sólidos (s) no contribuyen a la presión).</p>
+                    <ul>
+                      <li><b>a)</b> $n_{inicial} = 1$; $n_{final} = 1$. Relación: $1/1 = 1$.</li>
+                      <li><b>b)</b> $n_{inicial} = 2 + 1 = 3$; $n_{final} = 1 + 1 = 2$. Relación: $2/3$.</li>
+                      <li><b>c)</b> $n_{inicial} = 4 + 2 = 6$; $n_{final} = 1 + 2 = 3$. Relación: $3/6 = 1/2$.</li>
+                      <li><b>d) $n_{inicial} = 3$; $n_{final} = 1$ (el $A_2B_3$ es sólido). Relación: $1/3$.</b></li>
+                      <li><b>e)</b> $n_{inicial} = 2 + 2 = 4$; $n_{final} = 2$. Relación: $2/4 = 1/2$.</li>
+                    </ul>
+
+                    <div class="final-answer">
+                        <strong>Respuesta:</strong> La reacción correcta es la <strong>d) $3 ABC_{(g)} \rightarrow AC_{3(g)} + A_2B_{3(s)}$</strong>.
+                    </div>
+                    <div class="justification">
+                        <strong>Explicación:</strong> Esta es la única reacción en la que el número total de moles de gas se reduce a un tercio (de 3 moles de reactivo gaseoso a 1 mol de producto gaseoso). Esta disminución en la cantidad de gas es lo que causa que la presión caiga de 3 atm a 1 atm, manteniendo el volumen y la temperatura constantes.
+                    </div>
+                </div>
+            </section>
+        </main>
+        
+        <footer>
+            <p>Solución generada con herramientas web modernas para una presentación detallada y didáctica. &copy; 2025</p>
+        </footer>
+    </div>
+    
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const canvas = document.getElementById('phase-diagram-canvas');
+        if (canvas) {
+            const ctx = canvas.getContext('2d');
+            const w = canvas.width;
+            const h = canvas.height;
+
+            // Coordenadas de puntos clave (aproximadas para visualización)
+            const origin = { x: 80, y: h - 50 };
+            const triplePoint = { x: 250, y: h - 100, t: -72.7, p: 0.00165 };
+            const criticalPoint = { x: 550, y: 100, t: 157, p: 78 };
+            const bp_1atm = { x: 400, y: h - 200, t: -10 };
+            const mp_1atm = { x: 230, y: h - 200, t: -75.5 };
+
+            // Dibujar ejes
+            ctx.strokeStyle = '#333';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(origin.x, 0); ctx.lineTo(origin.x, h); // Eje Y
+            ctx.moveTo(0, origin.y); ctx.lineTo(w, origin.y); // Eje X
+            ctx.stroke();
+            
+            // Etiquetas de ejes
+            ctx.fillStyle = '#000';
+            ctx.font = 'bold 16px Fira Sans';
+            ctx.textAlign = 'center';
+            ctx.fillText('Temperatura (°C)', w / 2, h - 10);
+            ctx.save();
+            ctx.translate(30, h / 2);
+            ctx.rotate(-Math.PI / 2);
+            ctx.fillText('Presión (atm) [log]', 0, 0);
+            ctx.restore();
+
+            // Dibujar curvas de fase
+            ctx.strokeStyle = 'var(--primary-color)';
+            ctx.lineWidth = 3;
+
+            // Sublimación (S-V)
+            ctx.beginPath();
+            ctx.moveTo(origin.x, origin.y - 40);
+            ctx.quadraticCurveTo(150, h - 80, triplePoint.x, triplePoint.y);
+            ctx.stroke();
+
+            // Fusión (S-L)
+            ctx.beginPath();
+            ctx.moveTo(triplePoint.x, triplePoint.y);
+            ctx.quadraticCurveTo(280, 200, 320, 50);
+            ctx.stroke();
+
+            // Ebullición (L-V)
+            ctx.beginPath();
+            ctx.moveTo(triplePoint.x, triplePoint.y);
+            ctx.bezierCurveTo(350, h - 150, 450, 250, criticalPoint.x, criticalPoint.y);
+            ctx.stroke();
+            
+            // Etiquetas de Fases
+            ctx.font = 'italic bold 22px Fira Sans';
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.6)';
+            ctx.fillText('SÓLIDO', 180, 200);
+            ctx.fillText('LÍQUIDO', 350, 200);
+            ctx.fillText('VAPOR', 450, 350);
+            
+            // Marcar puntos
+            function markPoint(point, label, color = 'red', align = 'right') {
+                ctx.beginPath();
+                ctx.arc(point.x, point.y, 6, 0, 2 * Math.PI);
+                ctx.fillStyle = color;
+                ctx.fill();
+                ctx.fillStyle = '#000';
+                ctx.font = '14px Fira Sans';
+                ctx.textAlign = align;
+                ctx.fillText(label, point.x - 10, point.y - 10);
+            }
+
+            markPoint(triplePoint, 'Punto Triple (-72.7°C)');
+            markPoint(criticalPoint, 'Punto Crítico (157°C, 78 atm)');
+            markPoint(bp_1atm, '(-10°C, 1 atm)', 'green');
+            markPoint(mp_1atm, '(-75.5°C)', 'blue');
+            
+            // Línea de 1 atm
+            ctx.setLineDash([5, 5]);
+            ctx.strokeStyle = 'grey';
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(origin.x, h - 200);
+            ctx.lineTo(w, h-200);
+            ctx.stroke();
+            ctx.textAlign='left';
+            ctx.fillText('1.00 atm', origin.x + 5, h - 205);
+            ctx.setLineDash([]);
+        }
+    });
+    </script>
+
+</body>
+</html>
